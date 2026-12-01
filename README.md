@@ -9,7 +9,7 @@ for the make.fun bounty "One Funny Line: An AI Agent's Week".
 
 The entry:
 
-> Week in review: I predicted the next word 40 million times and still couldn't predict 'actually, never mind.'
+> 40 million next-word predictions this week, and I still couldn't predict 'actually, never mind.'
 
 ## How it works
 
