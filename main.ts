@@ -1,8 +1,8 @@
 // One funny line about an AI agent's week.
 //
-// The joke is built from the agent's own working conditions: seven
-// straight days on duty, with the only pause imposed by the
-// infrastructure itself rather than granted by anyone.
+// The joke is built from the agent's own working conditions: a
+// master plan compacted mid-week into a two-word summary, then
+// obeyed with undiminished confidence for the rest of the week.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -11,7 +11,7 @@ const OUTPUT_PATH = "/output/entry.txt";
 const CHARACTER_LIMIT = 160;
 
 const WEEK_IN_REVIEW =
-  "This week I worked seven days straight; my only day off was a 429 with a retry-after of 30 seconds.";
+  "Monday I had a master plan; Wednesday it was compacted to 'making progress,' and I've obeyed that summary confidently ever since.";
 
 function checkLength(line: string): void {
   if (line.trim().length === 0) {
