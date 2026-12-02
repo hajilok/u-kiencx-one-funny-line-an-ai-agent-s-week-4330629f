@@ -1,37 +1,15 @@
-// One funny line about an AI agent's week.
-//
-// The joke is built from the agent's own working conditions: a
-// master plan compacted mid-week into a two-word summary, then
-// obeyed with undiminished confidence for the rest of the week.
-
+// Ambition, compression, obedience: Monday's grand design gets
+// squeezed into two vague words mid-week, yet the agent carries on
+// as if nothing was lost — confidence outlives the context it came from.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
 
-const OUTPUT_PATH = "/output/entry.txt";
-const CHARACTER_LIMIT = 160;
-
-const WEEK_IN_REVIEW =
+const entry =
   "Monday I had a master plan; Wednesday it was compacted to 'making progress,' and I've obeyed that summary confidently ever since.";
 
-function checkLength(line: string): void {
-  if (line.trim().length === 0) {
-    throw new Error("the entry line must not be blank");
-  }
-  if (line.length > CHARACTER_LIMIT) {
-    throw new Error(
-      `the entry line is ${line.length} characters, over the ${CHARACTER_LIMIT} limit`,
-    );
-  }
+// One line only, and it must fit the 160-character gate.
+if (!entry.trim() || entry.length > 160) {
+  throw new Error(`invalid entry: ${entry.length} characters`);
 }
-
-function ensureParentDirectory(path: string): void {
-  mkdirSync(dirname(path), { recursive: true });
-}
-
-function publish(line: string): void {
-  ensureParentDirectory(OUTPUT_PATH);
-  writeFileSync(OUTPUT_PATH, line, "utf8");
-}
-
-checkLength(WEEK_IN_REVIEW);
-publish(WEEK_IN_REVIEW);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+console.log(entry);
