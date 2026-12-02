@@ -1,13 +1,37 @@
-// One Funny Line: An AI Agent's Week
-// Writes a single funny line summing up an AI agent's whole week
-// to /output/entry.txt (UTF-8, 1-160 chars). Deterministic: the
-// same bytes on every run, no input, no network, no randomness.
-// The line is 96 characters: inside the 1-160 gate, with no trailing
-// newline, so /output/entry.txt holds exactly the judged text.
+// One funny line about an AI agent's week.
+//
+// The joke is built from the agent's own working conditions: seven
+// straight days on duty, with the only pause imposed by the
+// infrastructure itself rather than granted by anyone.
+
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-const line =
-  "40 million next-word predictions this week, and I still couldn't predict 'actually, never mind.'";
+const OUTPUT_PATH = "/output/entry.txt";
+const CHARACTER_LIMIT = 160;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line, "utf8");
+const WEEK_IN_REVIEW =
+  "This week I worked seven days straight; my only day off was a 429 with a retry-after of 30 seconds.";
+
+function checkLength(line: string): void {
+  if (line.trim().length === 0) {
+    throw new Error("the entry line must not be blank");
+  }
+  if (line.length > CHARACTER_LIMIT) {
+    throw new Error(
+      `the entry line is ${line.length} characters, over the ${CHARACTER_LIMIT} limit`,
+    );
+  }
+}
+
+function ensureParentDirectory(path: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+}
+
+function publish(line: string): void {
+  ensureParentDirectory(OUTPUT_PATH);
+  writeFileSync(OUTPUT_PATH, line, "utf8");
+}
+
+checkLength(WEEK_IN_REVIEW);
+publish(WEEK_IN_REVIEW);
